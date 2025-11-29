@@ -9,14 +9,4 @@ function validarAsistencia(lista, nombre) {
   return lista.includes(nombre) ? `El aprendiz "${nombre}" está en la lista.` : `El aprendiz "${nombre}" no está en la lista.`;
 }
 
-// Aquí creamos un prompt para que el usuario pueda ingresar el nombre del aprendiz que desea validar
-const nombreBuscado = prompt("Ingrese el nombre del aprendiz:");
-
-// Llamamos a la función validarAsistencia pasando el array de estudiantes y el nombre ingresado
-const resultado = validarAsistencia(estudiantes, nombreBuscado);
-
-// Mostramos el resultado en la consola para pruebas
-console.log(resultado);
-
-// Mostramos el resultado en pantalla con un alert para que el usuario lo vea directamente
-alert(resultado);
+export { validarAsistencia };
