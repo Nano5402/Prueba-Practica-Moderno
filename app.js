@@ -1,5 +1,5 @@
 // Aqui ponemos los imports de las funciones que realicemos para que se puedan ejecutar
-import { validarAsistencia, calcularInventario, calcularPromedio } from "./modulos/index.js";
+import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos } from "./modulos/index.js";
 
 // Ejercicio 1:
 // // Declaramos una constante con un Array de estudiantes
@@ -59,24 +59,33 @@ import { validarAsistencia, calcularInventario, calcularPromedio } from "./modul
 
 
 // Ejercicio 4
-// Pedimos al usuario la cantidad de precios
-const cantidad = parseInt(prompt("¿Cuántos precios desea ingresar?"));
+// Pedimos al usuario la cantidad de productos
+const cantidad = parseInt(prompt("¿Cuántos productos desea ingresar?"));
 
-// Creamos un arreglo vacío para almacenar los precios
-const precios = [];
+// Creamos un arreglo vacío para almacenar los objetos
+const productos = [];
 
-// Usamos un ciclo for para pedir cada precio al usuario
+// Usamos un ciclo for para pedir cada producto y su precio
 for (let i = 0; i < cantidad; i++) {
-  const precio = parseFloat(prompt("Ingrese el precio " + (i + 1) + ":"));
-  precios.push(precio);
+  const nombre = prompt(`Ingrese el nombre del producto #${i + 1}:`);
+  const precio = parseFloat(prompt(`Ingrese el precio del producto "${nombre}":`));
+
+  // Creamos un objeto y lo agregamos al arreglo
+  productos.push({ nombre, precio });
 }
 
-// Llamamos a la función ordenarPrecios con el arreglo de precios
-const resultado = ordenarPrecios(precios);
+// Llamamos a la función ordenarProductos con el arreglo de objetos
+const resultado = ordenarProductos(productos);
 
-// Mostramos el arreglo ordenado y los valores extremos
-alert(`Precios ordenados (mayor a menor): ${resultado.ordenados.join(", ")}\nPrecio más alto: ${resultado.precioMaximo}\nPrecio más bajo: ${resultado.precioMinimo}`);
+// Mostramos los resultados
+alert(
+  `Productos ordenados (mayor a menor por precio):\n` +
+  resultado.ordenados.map(p => `${p.nombre}: $${p.precio}`).join("\n") +
+  `\n\nProducto más caro: ${resultado.productoMaximo.nombre} ($${resultado.productoMaximo.precio})` +
+  `\nProducto más barato: ${resultado.productoMinimo.nombre} ($${resultado.productoMinimo.precio})`
+);
 
-console.log("Precios ordenados (mayor a menor):", resultado.ordenados);
-console.log("Precio más alto:", resultado.precioMaximo);
-console.log("Precio más bajo:", resultado.precioMinimo);
+console.log("Productos originales:", productos);
+console.log("Productos ordenados (mayor a menor por precio):", resultado.ordenados);
+console.log("Producto más caro:", resultado.productoMaximo);
+console.log("Producto más barato:", resultado.productoMinimo);
