@@ -1,6 +1,6 @@
 // Aqui ponemos los imports de las funciones que realicemos para que se puedan ejecutar
 import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos, validarUsuario, calcularSalarioBase, calcularDeducciones, calcularNeto,
- registrarProductos, } from "./modulos/index.js";
+ registrarProductos, buscarCursos, procesarPagos, fusionarUsuarios, } from "./modulos/index.js";
 
 // Ejercicio 1:
 // // Declaramos una constante con un Array de estudiantes
@@ -123,23 +123,134 @@ import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProduct
 // console.log(`Deducciones: $${deducciones}`);
 // console.log(`Salario neto: $${salarioNeto}`);
 
-// Ejercicio 7
+// // Ejercicio 7
 
-// Pedimos al usuario cuántos productos quiere ingresar
-const cantidad = parseInt(prompt("¿Cuántos productos desea registrar?"));
+// // Pedimos al usuario cuántos productos quiere ingresar
+// const cantidad = parseInt(prompt("¿Cuántos productos desea registrar?"));
 
-// Creamos un arreglo vacío para almacenar los productos
-const productos = [];
+// // Creamos un arreglo vacío para almacenar los productos
+// const productos = [];
 
-// Usamos un ciclo for para pedir cada producto
-for (let i = 0; i < cantidad; i++) {
-  const producto = prompt(`Ingrese el nombre del producto #${i + 1}:`);
-  productos.push(producto);
+// // Usamos un ciclo for para pedir cada producto
+// for (let i = 0; i < cantidad; i++) {
+//   const producto = prompt(`Ingrese el nombre del producto #${i + 1}:`);
+//   productos.push(producto);
+// }
+
+// // Registramos los productos usando la función con parámetros rest
+// const listaFinal = registrarProductos(...productos);
+
+// // Mostramos la lista final sin duplicados
+// alert(`Lista final de productos sin duplicados:\n${listaFinal.join(", ")}`);
+// console.log("Lista final de productos sin duplicados:", listaFinal);
+
+// // Ejercicio 8
+
+// // Pedimos al usuario la cantidad de cursos
+// const cantidad = parseInt(prompt("¿Cuántos cursos desea registrar?"));
+
+// // Creamos un arreglo vacío para almacenar los cursos
+// const catalogo = [];
+
+// // Usamos un ciclo for para pedir los datos de cada curso
+// for (let i = 0; i < cantidad; i++) {
+//   const nombre = prompt(`Ingrese el nombre del curso #${i + 1}:`);
+//   const categoria = prompt(`Ingrese la categoría del curso "${nombre}":`);
+//   const duracion = parseInt(prompt(`Ingrese la duración en horas del curso "${nombre}":`));
+
+//   // Creamos un objeto curso y lo agregamos al catálogo
+//   catalogo.push({ nombre, categoria, duracion });
+// }
+
+// // Ejemplo de criterios de búsqueda usando callbacks
+// // Buscar por categoría
+// const categoriaBuscada = prompt("Ingrese la categoría que desea filtrar:");
+// const cursosPorCategoria = buscarCursos(catalogo, curso => curso.categoria.toLowerCase() === categoriaBuscada.toLowerCase());
+
+// // Buscar por duración mínima
+// const duracionMinima = parseInt(prompt("Ingrese la duración mínima en horas para filtrar:"));
+// const cursosPorDuracion = buscarCursos(catalogo, curso => curso.duracion >= duracionMinima);
+
+// // Buscar por coincidencia en el nombre
+// const nombreCoincidencia = prompt("Ingrese una palabra clave para buscar en nombres:");
+// const cursosPorNombre = buscarCursos(catalogo, curso => curso.nombre.toLowerCase().includes(nombreCoincidencia.toLowerCase()));
+
+// // Mostramos los resultados
+// alert(
+//   `Cursos por categoría (${categoriaBuscada}):\n${cursosPorCategoria.map(c => c.nombre).join(", ") || "Ninguno"}\n\n` +
+//   `Cursos con duración >= ${duracionMinima} horas:\n${cursosPorDuracion.map(c => c.nombre).join(", ") || "Ninguno"}\n\n` +
+//   `Cursos que contienen "${nombreCoincidencia}" en el nombre:\n${cursosPorNombre.map(c => c.nombre).join(", ") || "Ninguno"}`
+// );
+
+// console.log("Cursos por categoría:", cursosPorCategoria);
+// console.log("Cursos por duración mínima:", cursosPorDuracion);
+// console.log("Cursos por coincidencia en nombre:", cursosPorNombre);
+
+// // Ejercicio 9
+
+// // Pedimos al usuario la cantidad de pagos
+// const cantidad = parseInt(prompt("¿Cuántos pagos desea registrar?"));
+
+// // Creamos un arreglo vacío para almacenar los pagos
+// const pagos = [];
+
+// // Usamos un ciclo for para pedir los datos de cada pago
+// for (let i = 0; i < cantidad; i++) {
+//   const id = i + 1;
+//   const monto = parseFloat(prompt(`Ingrese el monto del pago #${id}:`));
+//   const metodo = prompt(`Ingrese el método de pago del pago #${id} (ej: tarjeta, efectivo, transferencia):`);
+
+//   // Creamos un objeto pago y lo agregamos al arreglo
+//   pagos.push({ id, monto, metodo });
+// }
+
+// // Definimos una regla de aprobación mediante callback
+// // Ejemplo: aprobar pagos con monto >= 100 y método distinto de "efectivo"
+// const resultado = procesarPagos(pagos, pago => pago.monto >= 100 && pago.metodo.toLowerCase() !== "efectivo");
+
+// // Separamos pagos aprobados y rechazados
+// const aprobados = resultado.filter(p => p.estado === "Aprobado");
+// const rechazados = resultado.filter(p => p.estado === "Rechazado");
+
+// // Mostramos los resultados
+// alert(
+//   `Pagos aprobados:\n${aprobados.map(p => `ID ${p.id} - $${p.monto} (${p.metodo})`).join("\n") || "Ninguno"}\n\n` +
+//   `Pagos rechazados:\n${rechazados.map(p => `ID ${p.id} - $${p.monto} (${p.metodo})`).join("\n") || "Ninguno"}`
+// );
+
+// console.log("Pagos aprobados:", aprobados);
+// console.log("Pagos rechazados:", rechazados);
+
+// Ejercicio 10
+
+// Pedimos al usuario la cantidad de usuarios del sistema A
+const cantidadA = parseInt(prompt("¿Cuántos usuarios tiene el sistema A?"));
+const sistemaA = [];
+
+for (let i = 0; i < cantidadA; i++) {
+  const documento = prompt(`Ingrese el documento del usuario A#${i + 1}:`);
+  const nombre = prompt(`Ingrese el nombre del usuario A#${i + 1}:`);
+  sistemaA.push({ documento, nombre });
 }
 
-// Registramos los productos usando la función con parámetros rest
-const listaFinal = registrarProductos(...productos);
+// Pedimos al usuario la cantidad de usuarios del sistema B
+const cantidadB = parseInt(prompt("¿Cuántos usuarios tiene el sistema B?"));
+const sistemaB = [];
 
-// Mostramos la lista final sin duplicados
-alert(`Lista final de productos sin duplicados:\n${listaFinal.join(", ")}`);
-console.log("Lista final de productos sin duplicados:", listaFinal);
+for (let i = 0; i < cantidadB; i++) {
+  const documento = prompt(`Ingrese el documento del usuario B#${i + 1}:`);
+  const nombre = prompt(`Ingrese el nombre del usuario B#${i + 1}:`);
+  const correo = prompt(`Ingrese el correo del usuario B#${i + 1}:`);
+  sistemaB.push({ documento, nombre, correo });
+}
+
+// Fusionamos los usuarios con la función
+const listaFinal = fusionarUsuarios(sistemaA, sistemaB);
+
+// Mostramos la lista final depurada
+alert(
+  "Lista final de usuarios:\n" +
+  listaFinal.map(u => JSON.stringify(u)).join("\n")
+);
+
+console.log("Lista final de usuarios:", listaFinal);
