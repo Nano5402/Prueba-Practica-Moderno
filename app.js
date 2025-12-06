@@ -58,34 +58,49 @@ import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProduct
 // console.log(`Su promedio final es: ${resultado.promedio.toFixed(1)}\nRendimiento: ${resultado.rendimiento}`);
 
 
-// Ejercicio 4
-// Pedimos al usuario la cantidad de productos
-const cantidad = parseInt(prompt("¿Cuántos productos desea ingresar?"));
+// // Ejercicio 4
+// // Pedimos al usuario la cantidad de productos
+// const cantidad = parseInt(prompt("¿Cuántos productos desea ingresar?"));
 
-// Creamos un arreglo vacío para almacenar los objetos
-const productos = [];
+// // Creamos un arreglo vacío para almacenar los objetos
+// const productos = [];
 
-// Usamos un ciclo for para pedir cada producto y su precio
-for (let i = 0; i < cantidad; i++) {
-  const nombre = prompt(`Ingrese el nombre del producto #${i + 1}:`);
-  const precio = parseFloat(prompt(`Ingrese el precio del producto "${nombre}":`));
+// // Usamos un ciclo for para pedir cada producto y su precio
+// for (let i = 0; i < cantidad; i++) {
+//   const nombre = prompt(`Ingrese el nombre del producto #${i + 1}:`);
+//   const precio = parseFloat(prompt(`Ingrese el precio del producto "${nombre}":`));
 
-  // Creamos un objeto y lo agregamos al arreglo
-  productos.push({ nombre, precio });
-}
+//   // Creamos un objeto y lo agregamos al arreglo
+//   productos.push({ nombre, precio });
+// }
 
-// Llamamos a la función ordenarProductos con el arreglo de objetos
-const resultado = ordenarProductos(productos);
+// // Llamamos a la función ordenarProductos con el arreglo de objetos
+// const resultado = ordenarProductos(productos);
+
+// // Mostramos los resultados
+// alert(
+//   `Productos ordenados (mayor a menor por precio):\n` +
+//   resultado.ordenados.map(p => `${p.nombre}: $${p.precio}`).join("\n") +
+//   `\n\nProducto más caro: ${resultado.productoMaximo.nombre} ($${resultado.productoMaximo.precio})` +
+//   `\nProducto más barato: ${resultado.productoMinimo.nombre} ($${resultado.productoMinimo.precio})`
+// );
+
+// console.log("Productos originales:", productos);
+// console.log("Productos ordenados (mayor a menor por precio):", resultado.ordenados);
+// console.log("Producto más caro:", resultado.productoMaximo);
+// console.log("Producto más barato:", resultado.productoMinimo);
+
+// Ejercicio 6
+// Pedimos al usuario los datos
+const valorHora = parseFloat(prompt("Ingrese el valor de la hora: "));
+const horasTrabajadas = parseInt(prompt("Ingrese la cantidad de horas trabajadas: "));
+
+// Usamos las funciones exportadas
+const salarioBase = calcularSalarioBase(valorHora, horasTrabajadas);
+const deducciones = calcularDeducciones(salarioBase);
+const salarioNeto = calcularNeto(salarioBase, deducciones);
 
 // Mostramos los resultados
-alert(
-  `Productos ordenados (mayor a menor por precio):\n` +
-  resultado.ordenados.map(p => `${p.nombre}: $${p.precio}`).join("\n") +
-  `\n\nProducto más caro: ${resultado.productoMaximo.nombre} ($${resultado.productoMaximo.precio})` +
-  `\nProducto más barato: ${resultado.productoMinimo.nombre} ($${resultado.productoMinimo.precio})`
-);
-
-console.log("Productos originales:", productos);
-console.log("Productos ordenados (mayor a menor por precio):", resultado.ordenados);
-console.log("Producto más caro:", resultado.productoMaximo);
-console.log("Producto más barato:", resultado.productoMinimo);
+console.log(`Salario base: $${salarioBase}`);
+console.log(`Deducciones: $${deducciones}`);
+console.log(`Salario neto: $${salarioNeto}`);
