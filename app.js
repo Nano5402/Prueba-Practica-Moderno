@@ -1,6 +1,6 @@
 // Aqui ponemos los imports de las funciones que realicemos para que se puedan ejecutar
 import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos, validarUsuario, calcularSalarioBase, calcularDeducciones, calcularNeto,
- registrarProductos, buscarCursos, procesarPagos, fusionarUsuarios, } from "./modulos/index.js";
+ registrarProductos, buscarCursos, procesarPagos, fusionarUsuarios, generarResumen, seleccionarPaciente, analizarGastos, } from "./modulos/index.js";
 
 // Ejercicio 1:
 // // Declaramos una constante con un Array de estudiantes
@@ -221,36 +221,116 @@ import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProduct
 // console.log("Pagos aprobados:", aprobados);
 // console.log("Pagos rechazados:", rechazados);
 
-// Ejercicio 10
+// // Ejercicio 10
 
-// Pedimos al usuario la cantidad de usuarios del sistema A
-const cantidadA = parseInt(prompt("¿Cuántos usuarios tiene el sistema A?"));
-const sistemaA = [];
+// // Pedimos al usuario la cantidad de usuarios del sistema A
+// const cantidadA = parseInt(prompt("¿Cuántos usuarios tiene el sistema A?"));
+// const sistemaA = [];
 
-for (let i = 0; i < cantidadA; i++) {
-  const documento = prompt(`Ingrese el documento del usuario A#${i + 1}:`);
-  const nombre = prompt(`Ingrese el nombre del usuario A#${i + 1}:`);
-  sistemaA.push({ documento, nombre });
-}
+// for (let i = 0; i < cantidadA; i++) {
+//   const documento = prompt(`Ingrese el documento del usuario A#${i + 1}:`);
+//   const nombre = prompt(`Ingrese el nombre del usuario A#${i + 1}:`);
+//   sistemaA.push({ documento, nombre });
+// }
 
-// Pedimos al usuario la cantidad de usuarios del sistema B
-const cantidadB = parseInt(prompt("¿Cuántos usuarios tiene el sistema B?"));
-const sistemaB = [];
+// // Pedimos al usuario la cantidad de usuarios del sistema B
+// const cantidadB = parseInt(prompt("¿Cuántos usuarios tiene el sistema B?"));
+// const sistemaB = [];
 
-for (let i = 0; i < cantidadB; i++) {
-  const documento = prompt(`Ingrese el documento del usuario B#${i + 1}:`);
-  const nombre = prompt(`Ingrese el nombre del usuario B#${i + 1}:`);
-  const correo = prompt(`Ingrese el correo del usuario B#${i + 1}:`);
-  sistemaB.push({ documento, nombre, correo });
-}
+// for (let i = 0; i < cantidadB; i++) {
+//   const documento = prompt(`Ingrese el documento del usuario B#${i + 1}:`);
+//   const nombre = prompt(`Ingrese el nombre del usuario B#${i + 1}:`);
+//   const correo = prompt(`Ingrese el correo del usuario B#${i + 1}:`);
+//   sistemaB.push({ documento, nombre, correo });
+// }
 
-// Fusionamos los usuarios con la función
-const listaFinal = fusionarUsuarios(sistemaA, sistemaB);
+// // Fusionamos los usuarios con la función
+// const listaFinal = fusionarUsuarios(sistemaA, sistemaB);
 
-// Mostramos la lista final depurada
-alert(
-  "Lista final de usuarios:\n" +
-  listaFinal.map(u => JSON.stringify(u)).join("\n")
-);
+// // Mostramos la lista final depurada
+// alert(
+//   "Lista final de usuarios:\n" +
+//   listaFinal.map(u => JSON.stringify(u)).join("\n")
+// );
 
-console.log("Lista final de usuarios:", listaFinal);
+// console.log("Lista final de usuarios:", listaFinal);
+
+// // Ejercicio 11
+
+// // Pedimos los datos completos del mensaje
+// const remitente = prompt("Ingrese el remitente del mensaje:");
+// const contenido = prompt("Ingrese el contenido del mensaje:");
+// const fecha = prompt("Ingrese la fecha del mensaje (ej: 2025-12-05):");
+
+// // Creamos el objeto mensaje
+// const mensaje = { remitente, contenido, fecha };
+
+// // Generamos el resumen usando la función
+// const resumen = generarResumen(mensaje);
+
+// // Mostramos el resumen
+// alert(
+//   `Resumen del mensaje:\n` +
+//   `Remitente: ${resumen.remitente}\n` +
+//   `Contenido breve: ${resumen.contenidoBreve}\n` +
+//   `Fecha: ${resumen.fecha}`
+// );
+
+// console.log("Resumen del mensaje:", resumen);
+
+// // Ejercicio 12
+
+// // Pedimos al usuario la cantidad de pacientes
+// const cantidad = parseInt(prompt("¿Cuántos pacientes desea registrar?"));
+
+// // Creamos un arreglo vacío para almacenar los pacientes
+// const pacientes = [];
+
+// // Usamos un ciclo for para pedir los datos de cada paciente
+// for (let i = 0; i < cantidad; i++) {
+//   const nombre = prompt(`Ingrese el nombre del paciente #${i + 1}:`);
+//   const edad = parseInt(prompt(`Ingrese la edad del paciente "${nombre}":`));
+//   const prioridad = parseInt(prompt(`Ingrese la prioridad del paciente "${nombre}" (número entero, mayor = más urgente):`));
+
+//   pacientes.push({ nombre, edad, prioridad });
+// }
+
+// // Seleccionamos al paciente con mayor prioridad (y mayor edad en caso de empate)
+// const pacienteSeleccionado = seleccionarPaciente(pacientes);
+
+// // Mostramos el resultado
+// alert(
+//   `Paciente seleccionado:\n` +
+//   `Nombre: ${pacienteSeleccionado.nombre}\n` +
+//   `Edad: ${pacienteSeleccionado.edad}\n` +
+//   `Prioridad: ${pacienteSeleccionado.prioridad}`
+// );
+
+// console.log("Paciente seleccionado:", pacienteSeleccionado);
+
+// // Ejercicio 13
+
+// // Pedimos al usuario la cantidad de gastos
+// const cantidad = parseInt(prompt("¿Cuántos gastos desea registrar?"));
+
+// // Creamos un arreglo vacío para almacenar los gastos
+// const gastos = [];
+
+// // Usamos un ciclo for para pedir los datos de cada gasto
+// for (let i = 0; i < cantidad; i++) {
+//   const categoria = prompt(`Ingrese la categoría del gasto #${i + 1}:`);
+//   const monto = parseFloat(prompt(`Ingrese el monto del gasto #${i + 1}:`));
+//   gastos.push({ categoria, monto });
+// }
+
+// // Analizamos los gastos con la función
+// const reporte = analizarGastos(gastos);
+
+// // Mostramos el reporte financiero
+// alert(
+//   `Total gastado: $${reporte.totalGastado}\n` +
+//   `Categoría más costosa: ${reporte.categoriaMasCostosa}\n` +
+//   `Alertas:\n${reporte.alertas.length > 0 ? reporte.alertas.join("\n") : "Ninguna"}`
+// );
+
+// console.log("Reporte financiero:", reporte);
