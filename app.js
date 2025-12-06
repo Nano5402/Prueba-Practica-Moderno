@@ -1,5 +1,6 @@
 // Aqui ponemos los imports de las funciones que realicemos para que se puedan ejecutar
-import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos } from "./modulos/index.js";
+import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos, validarUsuario, calcularSalarioBase, calcularDeducciones, calcularNeto,
+ registrarProductos, } from "./modulos/index.js";
 
 // Ejercicio 1:
 // // Declaramos una constante con un Array de estudiantes
@@ -90,17 +91,55 @@ import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProduct
 // console.log("Producto más caro:", resultado.productoMaximo);
 // console.log("Producto más barato:", resultado.productoMinimo);
 
-// Ejercicio 6
-// Pedimos al usuario los datos
-const valorHora = parseFloat(prompt("Ingrese el valor de la hora: "));
-const horasTrabajadas = parseInt(prompt("Ingrese la cantidad de horas trabajadas: "));
+// // Ejercicio 5
+// // Pedimos los datos del usuario
+// const nombre = prompt("Ingrese el nombre del usuario:");
+// const estado = prompt("Ingrese el estado del usuario (activo/inactivo):");
+// const rol = prompt("Ingrese el rol del usuario (admin/editor/lector):");
 
-// Usamos las funciones exportadas
-const salarioBase = calcularSalarioBase(valorHora, horasTrabajadas);
-const deducciones = calcularDeducciones(salarioBase);
-const salarioNeto = calcularNeto(salarioBase, deducciones);
+// // Creamos el objeto usuario
+// const usuario = { nombre, estado, rol };
 
-// Mostramos los resultados
-console.log(`Salario base: $${salarioBase}`);
-console.log(`Deducciones: $${deducciones}`);
-console.log(`Salario neto: $${salarioNeto}`);
+// // Validamos el usuario
+// const resultado = validarUsuario(usuario);
+
+// // Mostramos el resultado
+// alert(`${resultado.acceso}\n${resultado.permisos}`);
+// console.log(resultado.acceso);
+// console.log(resultado.permisos);
+
+// // Ejercicio 6
+// // Pedimos al usuario los datos
+// const valorHora = parseFloat(prompt("Ingrese el valor de la hora: "));
+// const horasTrabajadas = parseInt(prompt("Ingrese la cantidad de horas trabajadas: "));
+
+// // Usamos las funciones exportadas
+// const salarioBase = calcularSalarioBase(valorHora, horasTrabajadas);
+// const deducciones = calcularDeducciones(salarioBase);
+// const salarioNeto = calcularNeto(salarioBase, deducciones);
+
+// // Mostramos los resultados
+// console.log(`Salario base: $${salarioBase}`);
+// console.log(`Deducciones: $${deducciones}`);
+// console.log(`Salario neto: $${salarioNeto}`);
+
+// Ejercicio 7
+
+// Pedimos al usuario cuántos productos quiere ingresar
+const cantidad = parseInt(prompt("¿Cuántos productos desea registrar?"));
+
+// Creamos un arreglo vacío para almacenar los productos
+const productos = [];
+
+// Usamos un ciclo for para pedir cada producto
+for (let i = 0; i < cantidad; i++) {
+  const producto = prompt(`Ingrese el nombre del producto #${i + 1}:`);
+  productos.push(producto);
+}
+
+// Registramos los productos usando la función con parámetros rest
+const listaFinal = registrarProductos(...productos);
+
+// Mostramos la lista final sin duplicados
+alert(`Lista final de productos sin duplicados:\n${listaFinal.join(", ")}`);
+console.log("Lista final de productos sin duplicados:", listaFinal);
