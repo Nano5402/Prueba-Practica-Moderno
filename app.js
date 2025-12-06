@@ -1,6 +1,7 @@
 // Aqui ponemos los imports de las funciones que realicemos para que se puedan ejecutar
 import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProductos, validarUsuario, calcularSalarioBase, calcularDeducciones, calcularNeto,
- registrarProductos, buscarCursos, procesarPagos, fusionarUsuarios, generarResumen, seleccionarPaciente, analizarGastos, } from "./modulos/index.js";
+ registrarProductos, buscarCursos, procesarPagos, fusionarUsuarios, generarResumen, seleccionarPaciente, analizarGastos, filtrarActivos, contarParticipantes, 
+ evaluarProyecto, generarInforme, } from "./modulos/index.js";
 
 // Ejercicio 1:
 // // Declaramos una constante con un Array de estudiantes
@@ -334,3 +335,41 @@ import { validarAsistencia, calcularInventario, calcularPromedio, ordenarProduct
 // );
 
 // console.log("Reporte financiero:", reporte);
+
+// Ejercicio 14
+
+// Pedimos al usuario la cantidad de proyectos
+const cantidad = parseInt(prompt("¿Cuántos proyectos desea registrar?"));
+
+// Creamos un arreglo vacío para almacenar los proyectos
+const proyectos = [];
+
+// Usamos un ciclo for para pedir los datos de cada proyecto
+for (let i = 0; i < cantidad; i++) {
+  const nombre = prompt(`Ingrese el nombre del proyecto #${i + 1}:`);
+  const estado = prompt(`Ingrese el estado del proyecto "${nombre}" (activo/inactivo):`);
+  const numParticipantes = parseInt(prompt(`Ingrese la cantidad de participantes del proyecto "${nombre}":`));
+
+  // Creamos un arreglo de participantes (solo nombres)
+  const participantes = [];
+  for (let j = 0; j < numParticipantes; j++) {
+    const participante = prompt(`Ingrese el nombre del participante #${j + 1} del proyecto "${nombre}":`);
+    participantes.push(participante);
+  }
+
+  proyectos.push({ nombre, estado, participantes });
+}
+
+// Definimos una regla de evaluación mediante callback
+// Ejemplo: un proyecto requiere refuerzo si tiene menos de 3 participantes
+const informe = generarInforme(proyectos, proyecto => {
+  return proyecto.participantes.length < 3 ? "Requiere refuerzo" : "Estable";
+});
+
+// Mostramos el informe final
+alert(
+  "Informe de proyectos activos:\n" +
+  informe.map(p => `Proyecto: ${p.nombre}\nParticipantes: ${p.participantes}\nEstado final: ${p.estadoFinal}`).join("\n\n")
+);
+
+console.log("Informe de proyectos activos:", informe);
